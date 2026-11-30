@@ -12,6 +12,7 @@ import { NoteRouter } from './routes/noteRouter.js';
 import { FeatureRouter } from './routes/featureRouter.js';
 import { TaskRouter } from './routes/taskRouter.js';
 import { DayViewRouter } from './routes/dayViewRouter.js';
+import { PlanProjectRouter } from './routes/planProjectRouter.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 
 //configurando helmet 
@@ -28,6 +29,7 @@ app.use('/task', TaskRouter)
 app.use('/project/feature', FeatureRouter)
 app.use('/project/note', NoteRouter)
 app.use('/project/documentation', DocumentationRouter)
+app.use('/project/plan', PlanProjectRouter)
 app.use('/project', ProjectRouter)
 app.use('/day-view', DayViewRouter)
 app.use('/auth', AuthRouter)

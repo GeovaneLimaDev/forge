@@ -2,7 +2,8 @@ import Documentation from "../models/Documentation.js";
 
 //criando a documentação do projeto
 export async function createDoc(data, transaction) {
-    await Documentation.create(data, {transaction})
+    const documentation = await Documentation.create(data, {transaction})
+    return documentation
 }
 
 //buscando documentação no banco

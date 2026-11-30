@@ -6,6 +6,12 @@ export async function createFeature(data) {
     return feature
 }
 
+//criação de várias funcionalidades na mesma transaction
+export async function createFeatures(list, transaction) {
+    const features = await Feature.bulkCreate(list, {transaction})
+    return features
+}
+
 //buscando todas as features de um projeto 
 export async function getAllFeature(userId, projectId) {
     const list = await Feature.findAll({where: {UserId: userId, ProjectId: projectId}})
