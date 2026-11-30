@@ -32,8 +32,8 @@ export class AuthService{
         const user = await createUser(userData)
 
         //gerar token de acesso e token refresh
-        const accessToken = jwt.sign({userId: user.id, type: 'access'}, process.env.JWT_SECRET_KEY, {expiresIn: '15m'})
-        const refreshToken = jwt.sign({userId: user.id, type: 'refresh'}, process.env.JWT_SECRET_KEY, {expiresIn: '1h'})
+        const accessToken = jwt.sign({userId: user.id, type: 'access'}, process.env.JWT_SECRET_KEY_BACK_END, {expiresIn: '15m'})
+        const refreshToken = jwt.sign({userId: user.id, type: 'refresh'}, process.env.JWT_SECRET_KEY_BACK_END, {expiresIn: '1h'})
 
         //cripitografando token
         const hashToken = crypto.createHash('sha256').update(refreshToken).digest('hex')
@@ -72,8 +72,8 @@ export class AuthService{
             throw new AppError('Senha incorreta!', 400, 'PASSWORD_WRONG')
         }
         //gerar tokens 
-        const accessToken = jwt.sign({userId: userDB.id, type: 'access'}, process.env.JWT_SECRET_KEY, {expiresIn: '15m'})
-        const refreshToken = jwt.sign({userId: userDB.id, type: 'refresh'}, process.env.JWT_SECRET_KEY, {expiresIn: '1h'})
+        const accessToken = jwt.sign({userId: userDB.id, type: 'access'}, process.env.JWT_SECRET_KEY_BACK_END, {expiresIn: '15m'})
+        const refreshToken = jwt.sign({userId: userDB.id, type: 'refresh'}, process.env.JWT_SECRET_KEY_BACK_END, {expiresIn: '1h'})
 
         const transaction = await conn.transaction()
         try {
@@ -113,7 +113,7 @@ export class AuthService{
     //rota refresh, para gerar novos access e refresh tokens
     static async refresh(token) {
         //validar token 
-        const result = jwt.verify(token, process.env.JWT_SECRET_KEY)
+        const result = jwt.verify(token, process.env.JWT_SECRET_KEY_BACK_END)
         if(result.type !== 'refresh'){
             throw new AppError('Token type inválido!', 401, 'NOT_AUTHORIZED')
         }
@@ -124,8 +124,8 @@ export class AuthService{
             throw new AppError('Token inválido!', 401, 'NOT_AUTHORIZED')
         }
         //crair novos tokens 
-        const accessToken = jwt.sign({userId: tokenDB.UserId, type: 'access'}, process.env.JWT_SECRET_KEY, {expiresIn: '15m'})
-        const refreshToken = jwt.sign({userId: tokenDB.UserId, type: 'refresh'}, process.env.JWT_SECRET_KEY, {expiresIn: '1h'})
+        const accessToken = jwt.sign({userId: tokenDB.UserId, type: 'access'}, process.env.JWT_SECRET_KEY_BACK_END, {expiresIn: '15m'})
+        const refreshToken = jwt.sign({userId: tokenDB.UserId, type: 'refresh'}, process.env.JWT_SECRET_KEY_BACK_END, {expiresIn: '1h'})
 
         const transaction = await conn.transaction()
         try {

@@ -1,7 +1,5 @@
-import 'dotenv/config'
 import express, { urlencoded } from 'express';
 import helmet from 'helmet';
-import { conn } from './config/database.js';
 
 export const app = express()
 

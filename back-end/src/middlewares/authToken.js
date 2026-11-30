@@ -12,7 +12,7 @@ export function authToken(req, res, next) {
     const token = authHeader.split(' ')[1]
 
     try {
-        const result = jwt.verify(token, process.env.JWT_SECRET_KEY)
+        const result = jwt.verify(token, process.env.JWT_SECRET_KEY_BACK_END)
         if(result.type !== 'access'){
             throw new AppError('Token inválido!', 400, 'NOT_TOKEN')
         }
